@@ -219,8 +219,16 @@ export default function BookingPage() {
         response = await api.post('/booking', payload);
       }
 
+      const bookingId = response.data?.booking?.id || '';
       toast.success(`Booking berhasil ${isEditing ? 'diperbarui' : 'dibuat'}!`);
-      setCreatedBookingId(response.data?.booking?.id || '');
+
+      // Booking baru langsung diarahkan ke halaman pembayaran QRIS.
+      if (!isEditing && bookingId) {
+        navigate(`/payment/${bookingId}`);
+        return;
+      }
+
+      setCreatedBookingId(bookingId);
       setSubmitSuccess(true);
     } catch (err) {
       toast.error(err.response?.data?.message || 'Booking gagal!');
