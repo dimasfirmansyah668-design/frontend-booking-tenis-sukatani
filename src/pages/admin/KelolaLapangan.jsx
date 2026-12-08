@@ -14,6 +14,7 @@ export default function KelolaLapangan() {
   const [editId, setEditId] = useState(null);
   const [form, setForm] = useState(defaultForm);
   const [saving, setSaving] = useState(false);
+  const [uploading, setUploading] = useState(false);
   const [deleteModal, setDeleteModal] = useState(null);
 
   const fetchLapangan = async () => {
@@ -36,6 +37,30 @@ export default function KelolaLapangan() {
   };
 
   const handleChange = (e) => setForm({ ...form, [e.target.name]: e.target.value });
+
+  const handleFotoUpload = async (e) => {
+    const file = e.target.files?.[0];
+    e.target.value = '';
+    if (!file) return;
+
+    if (file.size > 4 * 1024 * 1024) {
+      toast.error('Ukuran foto maksimal 4 MB.');
+      return;
+    }
+
+    const fd = new FormData();
+    fd.append('foto', file);
+    setUploading(true);
+    try {
+      const { data } = await api.post('/lapangan/upload-foto', fd);
+      setForm((prev) => ({ ...prev, foto_url: data.url }));
+      toast.success('Foto berhasil diunggah.');
+    } catch (err) {
+      toast.error(err.response?.data?.message || 'Gagal mengunggah foto.');
+    } finally {
+      setUploading(false);
+    }
+  };
 
   const handleSave = async (e) => {
     e.preventDefault();
@@ -177,8 +202,41 @@ export default function KelolaLapangan() {
           </div>
           <div className="form-row">
             <div className="form-group">
-              <label className="form-label">URL Foto</label>
-              <input type="url" name="foto_url" className="form-input" value={form.foto_url} onChange={handleChange} placeholder="https://..." />
+              <label className="form-label">Foto Lapangan</label>
+              <input
+                type="file"
+                accept="image/jpeg,image/png,image/webp"
+                onChange={handleFotoUpload}
+                disabled={uploading}
+                style={{ display: 'block', marginBottom: '8px', fontSize: '0.85rem' }}
+              />
+              {form.foto_url && (
+                <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '8px' }}>
+                  <img
+                    src={form.foto_url}
+                    alt="Preview lapangan"
+                    style={{ width: 72, height: 52, objectFit: 'cover', borderRadius: 8, border: '1px solid var(--border-color, #ddd)' }}
+                  />
+                  <button
+                    type="button"
+                    className="btn btn-ghost btn-sm"
+                    onClick={() => setForm({ ...form, foto_url: '' })}
+                  >
+                    Hapus foto
+                  </button>
+                </div>
+              )}
+              <input
+                type="url"
+                name="foto_url"
+                className="form-input"
+                value={form.foto_url}
+                onChange={handleChange}
+                placeholder="https://... (terisi otomatis setelah upload)"
+              />
+              <span style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>
+                {uploading ? 'Mengunggah foto...' : 'JPG/PNG/WEBP maksimal 4 MB.'}
+              </span>
             </div>
             <div className="form-group">
               <label className="form-label">Status</label>
