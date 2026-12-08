@@ -52,7 +52,11 @@ export default function KelolaLapangan() {
     fd.append('foto', file);
     setUploading(true);
     try {
-      const { data } = await api.post('/lapangan/upload-foto', fd);
+      const { data } = await api.post('/lapangan/upload-foto', fd, {
+        // Instance axios default-nya application/json; tanpa ini FormData
+        // dikonversi jadi JSON oleh axios dan multer tidak menerima file.
+        headers: { 'Content-Type': 'multipart/form-data' },
+      });
       setForm((prev) => ({ ...prev, foto_url: data.url }));
       toast.success('Foto berhasil diunggah.');
     } catch (err) {
