@@ -93,6 +93,9 @@ export default function AdminDashboard() {
             <Link to="/admin/pemesanan?status=pending" className="btn btn-warning" style={{ justifyContent: 'flex-start' }}>
               Verifikasi Booking Pending ({summary?.totalPending || 0})
             </Link>
+            <Link to="/admin/pembayaran" className="btn btn-secondary" style={{ justifyContent: 'flex-start' }}>
+              Verifikasi Pembayaran QRIS
+            </Link>
             <Link to="/admin/lapangan" className="btn btn-secondary" style={{ justifyContent: 'flex-start' }}>
               Kelola Lapangan
             </Link>

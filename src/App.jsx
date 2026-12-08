@@ -15,8 +15,10 @@ import UserDashboard from './pages/user/UserDashboard';
 import LapanganList from './pages/user/LapanganList';
 import BookingPage from './pages/user/BookingPage';
 import RiwayatBooking from './pages/user/RiwayatBooking';
+import PaymentPage from './pages/user/PaymentPage';
 
 import AdminDashboard from './pages/admin/AdminDashboard';
+import KelolaPembayaran from './pages/admin/KelolaPembayaran';
 import KelolaPemesanan from './pages/admin/KelolaPemesanan';
 import KelolaLapangan from './pages/admin/KelolaLapangan';
 import KelolaUser from './pages/admin/KelolaUser';
@@ -72,6 +74,7 @@ export default function App() {
               <Route path="/dashboard" element={<UserDashboard />} />
               <Route path="/lapangan" element={<LapanganList />} />
               <Route path="/booking" element={<BookingPage />} />
+              <Route path="/payment/:bookingId" element={<PaymentPage />} />
               <Route path="/riwayat" element={<RiwayatBooking />} />
             </Route>
           </Route>
@@ -80,6 +83,7 @@ export default function App() {
           <Route path="/admin" element={<ProtectedRoute role="admin" />}>
             <Route element={<AdminLayout />}>
               <Route index element={<AdminDashboard />} />
+              <Route path="pembayaran" element={<KelolaPembayaran />} />
               <Route path="pemesanan" element={<KelolaPemesanan />} />
               <Route path="lapangan" element={<KelolaLapangan />} />
               <Route path="users" element={<KelolaUser />} />

@@ -3,6 +3,7 @@ import { useNavigate, useLocation } from 'react-router-dom';
 const links = [
   { to: '/admin', label: 'Dashboard', exact: true },
   { to: '/admin/pemesanan', label: 'Pemesanan' },
+  { to: '/admin/pembayaran', label: 'Pembayaran QRIS' },
   { to: '/admin/lapangan', label: 'Kelola Lapangan' },
   { to: '/admin/jadwal', label: 'Kelola Jadwal' },
   { to: '/admin/users', label: 'Kelola User' },

@@ -1,7 +1,15 @@
 import { useState, useEffect } from 'react';
 import { toast } from 'react-toastify';
 import api from '../../api/axios';
-import { formatRupiah, getStatusColor, getStatusLabel, getPembayaranLabel, canCancelBooking } from '../../utils/helpers';
+import {
+  formatRupiah,
+  getStatusColor,
+  getStatusLabel,
+  getPembayaranLabel,
+  getPaymentStatusColor,
+  getPaymentStatusLabel,
+  canCancelBooking,
+} from '../../utils/helpers';
 import LoadingSpinner from '../../components/ui/LoadingSpinner';
 import Modal from '../../components/ui/Modal';
 
@@ -92,6 +100,11 @@ export default function RiwayatBooking() {
                   <span className={`badge ${b.status_pembayaran === 'sudah_bayar' ? 'badge-success' : 'badge-default'}`}>
                     {getPembayaranLabel(b.status_pembayaran)}
                   </span>
+                  {b.payment && (
+                    <span className={`badge ${getPaymentStatusColor(b.payment.status)}`}>
+                      {getPaymentStatusLabel(b.payment.status)}
+                    </span>
+                  )}
                 </div>
               </div>
 
@@ -125,6 +138,11 @@ export default function RiwayatBooking() {
               )}
 
               <div className="booking-actions">
+                {b.payment && b.payment.status !== 'Terverifikasi' && b.status !== 'dibatalkan' && (
+                  <button className="btn btn-primary btn-sm" onClick={() => navigate(`/payment/${b.id}`)}>
+                    {b.payment.status === 'Menunggu Bayar' ? 'Bayar QRIS' : 'Lihat Pembayaran'}
+                  </button>
+                )}
                 {canCancelBooking(b) && (
                   <>
                     <button className="btn btn-ghost btn-sm" onClick={() => navigate(`/booking?edit=${b.id}`)}>

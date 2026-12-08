@@ -54,6 +54,26 @@ export const getPembayaranLabel = (status) => {
   }
 };
 
+export const getPaymentStatusColor = (status) => {
+  switch (status) {
+    case 'Menunggu Bayar': return 'badge-warning';
+    case 'Menunggu Verifikasi': return 'badge-info';
+    case 'Terverifikasi': return 'badge-success';
+    case 'Ditolak': return 'badge-danger';
+    default: return 'badge-default';
+  }
+};
+
+export const getPaymentStatusLabel = (status) => {
+  switch (status) {
+    case 'Menunggu Bayar': return 'Menunggu Bayar';
+    case 'Menunggu Verifikasi': return 'Menunggu Verifikasi';
+    case 'Terverifikasi': return 'Lunas / Terverifikasi';
+    case 'Ditolak': return 'Ditolak';
+    default: return status || '—';
+  }
+};
+
 export const canCancelBooking = (booking) => {
   if (!['pending', 'dikonfirmasi'].includes(booking.status)) return false;
   const bookingDateTime = new Date(`${booking.tanggal}T${booking.jam_mulai}:00+07:00`);
